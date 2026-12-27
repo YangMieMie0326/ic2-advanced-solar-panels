@@ -94,6 +94,9 @@ jobs:
             -C ../ic2/build/classes/java/main . \
             -C ../ic2/build/resources/main .
 
+      - name: Grant execute permission to gradlew
+        run: chmod +x ./gradlew
+
       - name: Build mod
         run: |
           ./gradlew build --no-daemon \
