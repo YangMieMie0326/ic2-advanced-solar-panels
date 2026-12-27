@@ -21,8 +21,8 @@ public final class AdvancedSolarPanels {
 	public static final String MODID = "advanced_solar_panels";
 	public static final Logger LOGGER = LogUtils.getLogger();
 
-	public AdvancedSolarPanels() {
-		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+	public AdvancedSolarPanels(FMLJavaModLoadingContext ctx) {
+		IEventBus modBus = ctx.getModEventBus();
 		AdvSolarBlocks.register(modBus);
 		modBus.addListener(this::commonSetup);
 	}

@@ -5,6 +5,7 @@ import java.util.Map;
 
 import com.chocohead.advsolar.item.ItemSolarHelmet;
 import com.chocohead.advsolar.item.ItemSolarPanel;
+import com.chocohead.advsolar.item.TransformerBlockItem;
 import com.chocohead.advsolar.te.TileEntityAdvancedSolar;
 import com.chocohead.advsolar.te.TileEntityHybridSolar;
 import com.chocohead.advsolar.te.TileEntityMolecularTransformer;
@@ -73,10 +74,11 @@ public final class AdvSolarBlocks {
 	public static final RegistryObject<Item> ITEM_QUANTUM_SOLAR_PANEL = solarPanelItem("quantum_solar_panel", QUANTUM_SOLAR_PANEL, SolarPanelType.QUANTUM);
 
 	// --- Molecular Transformer ---
-	public static final RegistryObject<Block> MOLECULAR_TRANSFORMER = block("molecular_transformer", TileEntityMolecularTransformer.class, true);
+	public static final RegistryObject<Block> MOLECULAR_TRANSFORMER = animatedBlock("molecular_transformer", TileEntityMolecularTransformer.class, true);
 	public static final RegistryObject<BlockEntityType<TileEntityMolecularTransformer>> BE_MOLECULAR_TRANSFORMER =
 			be("molecular_transformer", MOLECULAR_TRANSFORMER, TileEntityMolecularTransformer::new);
-	public static final RegistryObject<Item> ITEM_MOLECULAR_TRANSFORMER = item("molecular_transformer", MOLECULAR_TRANSFORMER);
+	public static final RegistryObject<Item> ITEM_MOLECULAR_TRANSFORMER =
+			ITEMS.register("molecular_transformer", () -> new TransformerBlockItem(MOLECULAR_TRANSFORMER.get(), new Item.Properties()));
 
 	// --- Quantum Generator ---
 	public static final RegistryObject<Block> QUANTUM_GENERATOR = block("quantum_generator", TileEntityQuantumGenerator.class, true);
@@ -136,8 +138,23 @@ public final class AdvSolarBlocks {
 				.sound(SoundType.METAL);
 	}
 
+	/**
+	 * Pure-BER machine: the world geometry is drawn entirely by the block-entity renderer. The
+	 * block must stay out of occlusion culling, otherwise neighbouring faces next to it are
+	 * removed and the empty static model leaves a hollow pad that shows the sky through it.
+	 */
+	private static BlockBehaviour.Properties animatedMachineProps() {
+		return machineProps().noOcclusion();
+	}
+
 	private static RegistryObject<Block> block(String name, Class<? extends Ic2TileEntity> teClass, boolean canActive) {
 		return BLOCKS.register(name, () -> Ic2TileEntityBlock.create(machineProps(), teClass, canActive, DefaultDrop.Self, Util.horizontalFacings, false));
+	}
+
+	// Pure-BER machine: static model is hidden (ENTITYBLOCK_ANIMATED) so the BER geometry is
+	// the only thing drawn around the machine; no resident translucent placeholder cube.
+	private static RegistryObject<Block> animatedBlock(String name, Class<? extends Ic2TileEntity> teClass, boolean canActive) {
+		return BLOCKS.register(name, () -> Ic2TileEntityBlock.createAnimated(animatedMachineProps(), teClass, canActive, DefaultDrop.Self, Util.horizontalFacings, false));
 	}
 
 	private static <T extends Ic2TileEntity> RegistryObject<BlockEntityType<T>> be(String name, RegistryObject<Block> block, BlockEntitySupplier<T> factory) {

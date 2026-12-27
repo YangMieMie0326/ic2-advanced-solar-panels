@@ -24,7 +24,7 @@ import net.minecraft.world.item.ItemStack;
 public class AdvSolarJeiPlugin implements IModPlugin {
 	@Override
 	public ResourceLocation getPluginUid() {
-		return new ResourceLocation(AdvancedSolarPanels.MODID, "jei");
+		return ResourceLocation.fromNamespaceAndPath(AdvancedSolarPanels.MODID, "jei");
 	}
 
 	@Override

@@ -7,6 +7,7 @@ import com.chocohead.advsolar.recipe.MTRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -45,8 +46,8 @@ public class MolecularTransformerCategory implements IRecipeCategory<MTRecipe> {
 	}
 
 	@Override
-	public IDrawable getBackground() {
-		return this.background;
+	public void createRecipeExtras(IRecipeExtrasBuilder builder, MTRecipe recipe, IFocusGroup focuses) {
+		builder.addDrawable(this.background, 0, 0);
 	}
 
 	@Override

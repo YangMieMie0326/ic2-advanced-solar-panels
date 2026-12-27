@@ -1,6 +1,5 @@
 {
-  "parent": "block/cube_all",
   "textures": {
-    "all": "advanced_solar_panels:block/molecular_transformer"
+    "particle": "advanced_solar_panels:block/molecular_transformer"
   }
 }
