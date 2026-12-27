@@ -84,7 +84,7 @@ jobs:
         run: |
           ic2_version="${{ steps.versions.outputs.ic2_version }}"
           git clone --depth 1 --branch "$ic2_version" \
-            https://github.com/craftorio/ic2.git ../ic2
+            https://github.com/YangMieMie0326/ic2.git ../ic2
           cd ../ic2
           chmod +x gradlew
           ./gradlew build --no-daemon -x test
