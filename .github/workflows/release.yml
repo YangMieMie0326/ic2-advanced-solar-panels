@@ -18,6 +18,10 @@ on:
         description: IC2 version tag
         required: true
         default: "2.10.34-ex120"
+      fix_describe:
+        description: Fix Describe
+        required: true
+        default: "none"
 
 concurrency:
   group: release-${{ github.ref }}
@@ -112,5 +116,6 @@ jobs:
             Mod version: `${{ steps.versions.outputs.mod_version }}`
             IC2 version: `${{ steps.versions.outputs.ic2_version }}`
             Tag: `${{ steps.versions.outputs.release_tag }}`
+            Describe: `${{ github.event.inputs.fix_describe }}`
           files: build/libs/${{ steps.versions.outputs.mod_id }}-${{ steps.versions.outputs.mod_version }}-${{ steps.versions.outputs.minecraft_version }}.jar
           generate_release_notes: true
